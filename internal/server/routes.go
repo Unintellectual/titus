@@ -10,6 +10,9 @@ import (
 	"titus/internal/utils"
 )
 
+struct ticketStatus {
+}
+
 func (s *Server) RegisterRoutes() http.Handler {
 	r := chi.NewRouter()
 	r.Use(middleware.Logger)
@@ -23,6 +26,7 @@ func (s *Server) RegisterRoutes() http.Handler {
 	}))
 
 	r.Get("/api/health", s.healthHandler)
+	r.Get("/api/ticket-status", s.GetTicketStatusHandler)
 
 	r.Get("/api/ticket", s.TicketIdHandler)
 
